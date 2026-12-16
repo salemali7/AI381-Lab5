@@ -14,5 +14,10 @@ spec:
     namespace: churn
   syncPolicy:
     automated: {prune: true, selfHeal: true}
-    syncOptions: ["CreateNamespace=true"]
+    syncOptions: ["CreateNamespace=true", "RespectIgnoreDifferences=true"]
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
 
