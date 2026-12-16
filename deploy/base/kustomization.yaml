@@ -12,5 +12,5 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/salemali7/ai381-lab5
-    newTag: a27a58f
+    newTag: cc05c8d
 
