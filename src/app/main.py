@@ -7,6 +7,7 @@
 /metrics  Prometheus metrics: requests, latency, errors, predictions (Lab 5)
 """
 
+# GitOps CI -> gitops-bump -> Argo CD verification
 import json
 import os
 import time
