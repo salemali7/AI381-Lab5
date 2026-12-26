@@ -27,3 +27,20 @@ Estimated using the [Azure Pricing Calculator](https://azure.microsoft.com/en-us
 
 Azure Container Apps wins for single microservices, prototypes, and bursty or low-traffic ML APIs where scaling to zero eliminates paying for idle VMs and saves ~$95–$100/month. AKS wins when you run many services sharing the same cluster nodes (amortizing the fixed node, load balancer, and monitoring cost), need strict Kubernetes primitives like custom CRDs, Gateway API, service meshes, or GPU node pools, or require predictable high-throughput baseline capacity without cold-start latency. AKS also becomes the right choice when platform teams need full multi-cluster GitOps standardization (e.g., Argo CD, Prometheus/Grafana stack, PodSecurity enforcement) across an organization.
 
+---
+
+## 3. Lab 6 — Self-Hosted LLM Cost (`qwen2.5:3b`, Option B Cloud Size)
+
+Formula: `cost per 1M tokens = price_per_hour ÷ (tokens_per_second × 3600) × 1,000,000`
+
+Cloud-size reference price: **Azure Container Apps Consumption Plan** (`2 vCPU, 4 GiB RAM`) = **\$0.216 / hour** while running (`\$0` when scaled to zero).
+
+| Environment | Model & Hardware | Size | Price / hr | Note |
+|---|---|---|---:|---|
+| Laptop (local) | `qwen2.5:3b` (CPU, `choose_model.py`) | 4 CPU / 15 GB host | \$0.00 (local) | Local dev/testing; skipped live pull on laptop due to 4.1 GB free disk & ~320 KB/s network; CI runs full `qwen2.5:3b` |
+| Cloud-size (Option B / ACA) | `qwen2.5:3b` (Ollama baked in) | 2 vCPU, 4 GiB RAM | \$0.216 / hr | Typical CPU throughput ~3–8 tok/s → **~\$7.50–\$20.00 / 1M tokens** (`\$0.216 / (tok_s × 3600) × 1e6`) |
+
+- **Cold start trade-off:** Scaling to zero costs \$0 while idle, but the first request waits for the container + model cold start (minutes on CPU when pulling/loading).
+- **When a hosted API wins:** At low or bursty traffic, a hosted API (typically \$0.10–\$0.60 / 1M tokens for small models) is far cheaper and much faster than keeping a CPU-only 2 vCPU / 4 GiB container running (~ \$7.50–\$20 / 1M tokens at low CPU throughput), whereas self-hosting wins for strict data privacy/residency or very high sustained GPU utilization.
+
+
